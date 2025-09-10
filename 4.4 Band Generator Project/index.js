@@ -2,7 +2,7 @@ import express from "express";
 import bodyParser from "body-parser";
 
 const app = express();
-const port = 3000;
+const port = 5000;
 
 //Step 3 - Make the styling show up.
 //Hint 1: CSS files are static files!
@@ -15,7 +15,7 @@ const port = 3000;
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 app.use(express.static("public")); // Serve static files from the "public" directory
-app.app.get("/", (req, res) => {
+app.get("/", (req, res) => {
   //Step 1 - Make the get route work and render the index.ejs file.
   res.render("index");
 });
