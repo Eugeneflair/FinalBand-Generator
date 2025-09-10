@@ -1,6 +1,5 @@
 import express from "express";
 import bodyParser from "body-parser";
-import { name } from "ejs";
 
 const app = express();
 const port = 3000;
@@ -14,13 +13,11 @@ const port = 3000;
 //Hint: Google to find out how to get the current year using JS.
 
 app.use(bodyParser.urlencoded({ extended: true }));
-app.set('view engine', 'ejs');
+app.set("view engine", "ejs");
 app.use(express.static("public")); // Serve static files from the "public" directory
-
-
-app.get("/", (req, res) => {
+app.app.get("/", (req, res) => {
   //Step 1 - Make the get route work and render the index.ejs file.
-  res.render('index');
+  res.render("index");
 });
 
 app.post("/submit", (req, res) => {
@@ -40,12 +37,9 @@ app.post("/submit", (req, res) => {
     return {
       name: fullName,
     };
-
   };
   const { name } = randomPick();
-  res.render('index', { name });
-
-
+  res.render("index", { name });
 });
 
 app.listen(port, () => {
